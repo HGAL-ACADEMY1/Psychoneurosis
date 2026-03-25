@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychoneuroses Lecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient-start: #0f1014;
+            --bg-gradient-end: #1a1c23;
+            --text-primary: #f0f2f5;
+            --text-secondary: #c0c4cc;
+            --accent-color: #66b2ff;
+            --accent-glow: rgba(102, 178, 255, 0.4);
+            --vip-gradient: linear-gradient(135deg, #ff7eb3, #ff758c);
+            --table-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Specifically requested size */
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: width 0.1s ease-out;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px 100px 20px;
+        }
+
+        /* Logo Branding */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 80px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .brand-logo {
+            /* Requested size 3500px, heavily constrained to not break viewport while remaining visibly massive */
+            width: 3500px; 
+            max-width: 100%; 
+            height: auto;
+            filter: drop-shadow(0px 4px 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* Typography & Content Flow */
+        p, ul, h1, h2, h3 {
+            margin-bottom: 35px;
+        }
+
+        p {
+            color: var(--text-secondary);
+        }
+
+        strong, b {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        li {
+            position: relative;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        li::before {
+            content: "✨";
+            position: absolute;
+            left: -35px;
+            font-size: 20px;
+        }
+
+        /* Custom styling for nursing intervention list to differentiate from regular points */
+        .nursing-list li::before {
+            content: "🩺";
+        }
+
+        /* Premium Table Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 35px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 22px;
+            color: var(--text-secondary);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--table-border);
+        }
+
+        th {
+            color: var(--accent-color);
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* Subtle Popping Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* VIP Button Animation */
+        .vip-notice {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .vip-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            background: var(--vip-gradient);
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 117, 140, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            body {
+                font-size: 22px; /* Slightly scaled down on very small phones to prevent word breaking, but still huge and readable */
+            }
+            .container {
+                padding: 40px 15px 80px 15px;
+            }
+            table {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        
+        <div class="logo-container reveal">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="brand-logo">
+        </div>
+
+        <p class="reveal">👋 Welcome to this lecture! Right now, we shall explore a truly fascinating subject about how our minds work. We are going to look into something called <span class="highlight">Psychoneuroses</span>. It sounds like a big, complicated word, but don't worry, we are going to break it down together so it makes perfect sense.</p>
+
+        <p class="reveal">Imagine your brain is like a super-powerful computer. Most of the time, it runs perfectly! But sometimes, the software gets a little glitchy. In the medical world, we study two major types of these mental "glitches." One is called <strong>Psychosis</strong>, and the other is called <strong>Neurosis</strong>.</p>
+
+        <p class="reveal">Okay, let's now move on to understanding the differences between them. I want you to think of Psychosis as a major system crash, where the computer completely forgets what is real. Neurosis, on the other hand, is more like an annoying pop-up window—the computer still works fine, but it’s distracted by feelings of worry or fear. 🧠</p>
+
+        <p class="reveal">Let's look at a detailed comparison so you can become an expert at telling them apart!</p>
+
+        <p class="reveal"><span class="highlight">1. Etiology (Where does it come from?)</span> 🧬<br>
+        When doctors ask about "etiology," they are simply asking, "What caused this?" <br>
+        • For <strong>Psychosis</strong>, <em>Genetic factors</em> (traits passed down from your parents) are more important. However, <em>Stressful life events</em> are less important in causing it.<br>
+        • For <strong>Neurosis</strong>, it is the exact opposite! <em>Genetic factors</em> are less important, but <em>Stressful life events</em> (like losing a toy, moving to a new school, or facing a tough situation) are much more important causes.</p>
+
+        <p class="reveal"><span class="highlight">2. Clinical Features (What does it look like?)</span> 👁️<br>
+        • <strong>Disturbances of thinking and perception:</strong> Have you ever imagined seeing something that wasn't there? In <em>Psychosis</em>, having false thoughts or seeing/hearing things that aren't real is very common. In <em>Neurosis</em>, this is extremely rare.<br>
+        • <strong>Disturbances in cognitive function:</strong> This means having trouble with memory, learning, or focusing. It is common in <em>Psychosis</em>, but rare in <em>Neurosis</em>.</p>
+
+        <p class="reveal"><span class="highlight">3. Behaviour and Judgment</span> ⚖️<br>
+        • A person's <strong>Behaviour</strong> is markedly (heavily) affected in <em>Psychosis</em>. They might act very differently from usual. In <em>Neurosis</em>, their basic behavior is usually not affected; they still act like themselves, just anxious.<br>
+        • Their <strong>Judgment</strong> (ability to make good choices) becomes impaired (broken) in <em>Psychosis</em>, but remains completely intact (perfectly fine) in <em>Neurosis</em>.</p>
+
+        <p class="reveal"><span class="highlight">4. Insight and Reality Testing</span> 🔍<br>
+        • <strong>Insight</strong> means knowing that you are sick and need help. In <em>Psychosis</em>, insight is lost. The person thinks they are perfectly fine! But in <em>Neurosis</em>, insight is present. The person knows they feel anxious and wants to feel better.<br>
+        • <strong>Reality testing</strong> is your ability to know the difference between a dream and real life. In <em>Psychosis</em>, reality testing is lost. In <em>Neurosis</em>, reality testing is beautifully present.</p>
+
+        <p class="reveal"><span class="highlight">5. Treatment and Prognosis (How do we fix it?)</span> 💊<br>
+        • <strong>Drugs:</strong> For <em>Psychosis</em>, doctors commonly use strong medicines called Major tranquilizers. For <em>Neurosis</em>, they use gentler medicines called Minor tranquilizers and anti-depressants.<br>
+        • <strong>ECT (Electroconvulsive Therapy):</strong> This is a special brain treatment. It is very useful for <em>Psychosis</em>, but not useful for <em>Neurosis</em>.<br>
+        • <strong>Psychotherapy:</strong> This means "talk therapy" with a friendly counselor. It is not much useful for <em>Psychosis</em>, but it is very useful for <em>Neurosis</em>!<br>
+        • <strong>Prognosis (The future outlook):</strong> <em>Psychosis</em> is difficult to treat, relapses (getting sick again) are common, and complete recovery may not be possible. However, <em>Neurosis</em> is relatively easy to treat, relapses are uncommon, and complete recovery is beautifully possible! 🌟</p>
+
+        <p class="reveal">Now that we understand these big differences, let's dive into a specific type of neurotic disorder. We are going to talk about the <span class="highlight">Classification of Phobic Anxiety Disorder</span>.</p>
+
+        <p class="reveal">First, let's define anxiety. <strong>Anxiety is a normal phenomenon</strong>. It is characterized by a state of apprehension (worry) or uneasiness arising out of anticipating danger. For example, if you see a wild lion approaching, feeling anxious is normal—it tells you to run! 🦁🏃</p>
+
+        <p class="reveal">But, normal anxiety becomes <strong>pathological</strong> (a medical problem) when it causes significant subjective distress and impairs the functioning of the individual. This means the worry is so huge that it stops the person from enjoying their normal life.</p>
+
+        <p class="reveal"><strong>Anxiety disorders</strong> are abnormal states where the most striking features are mental and physical symptoms of anxiety. Importantly, these symptoms are NOT caused by an organic brain disease or any other psychiatric disorder. They are pure anxiety.</p>
+
+        <p class="reveal">So, what is a phobia? 🕷️ A <strong>phobia</strong> is an unreasonable fear of a specific object, activity, or situation. This irrational fear is characterized by three main features:<br>
+        1. It is disappropriate (way too big) compared to the circumstances that trigger it.<br>
+        2. It cannot be dealt with by reasoning or controlled through simple willpower.<br>
+        3. The individual actively avoids the feared object or situation.</p>
+
+        <p class="reveal">In phobic anxiety disorders, the individual experiences intermittent anxiety (anxiety that comes and goes) which arises in particular circumstances—specifically in response to their phobic object or situation.</p>
+
+        <p class="reveal">Next, we’ll look at the different shapes and sizes these fears can take. Let's explore the <span class="highlight">Types of Phobia</span>. There are three main types: Simple phobia, Social phobia, and Agoraphobia.</p>
+
+        <p class="reveal"><strong>1. Simple phobia (Specific phobia):</strong> 🎈<br>
+        This is an irrational fear of a very specific object or stimulus. These are actually quite common in childhood! For example, many kids are scared of the dark or big dogs. By the early teenage years, most of these fears are naturally lost. But, a few persist (stick around) till adult life. Sometimes they may even reappear after a symptom-free period. Exposure to the feared object often results in terrifying panic attacks.</p>
+
+        <p class="reveal">Let me give you some real-life examples of specific phobias:<br>
+        • <strong>Acrophobia</strong> – fear of heights 🧗<br>
+        • <strong>Hematophobia</strong> – fear of the sight of blood 🩸<br>
+        • <strong>Claustrophobia</strong> – fear of closed, tight spaces (like small elevators) 🚪<br>
+        • <strong>Gamophobia</strong> – fear of marriage 💍<br>
+        • <strong>Insectophobia</strong> – fear of insects 🐜<br>
+        • <strong>AIDS phobia</strong> – intense fear of getting AIDS 🦠</p>
+
+        <p class="reveal"><strong>2. Social phobia:</strong> 🗣️<br>
+        Imagine standing on a stage and feeling like everyone is secretly laughing at you. Social phobia is an irrational fear of performing activities in the presence of other people or interacting with others. The patient is deeply afraid of his or her own actions being viewed by others critically, which could result in embarrassment or humiliation.</p>
+
+        <p class="reveal"><strong>3. Agoraphobia:</strong> 🌍<br>
+        This is characterized by an irrational fear of being in places away from the familiar, safe setting of home. It includes fear of being in crowds, or in situations that the patient feels they cannot leave easily. As agoraphobia increases in severity, there is a gradual restriction in normal day-to-day activities. In extreme cases, the activity may become so severely restricted that the person becomes self-imprisoned in their own home.</p>
+
+        <p class="reveal">It is important to note that in all the above-mentioned phobias, the individual experiences the same core physical and mental symptoms as they would in generalized anxiety disorders.</p>
+
+        <p class="reveal">At this point, it’s important to consider *why* these phobias happen. Let's explore the <span class="highlight">Etiology (Causes)</span> behind them. There are three main theories we study:</p>
+
+        <p class="reveal"><strong>A. Psychodynamic theory:</strong> 🎭<br>
+        According to this theory, humans usually deal with anxiety by using "repression" (pushing bad feelings deep down). When repression fails to function adequately, other secondary defense mechanisms of our ego come into action. In phobia, this secondary defence mechanism is called <strong>displacement</strong>. <br><br>
+        Think of displacement like this: Imagine you are secretly very angry or scared about something huge, but your brain shifts that anxiety away from the really dangerous object to a totally neutral, safe object. These two objects are connected by hidden, symbolic associations. The neutral object (which is chosen unconsciously by the brain) is usually something that can be easily avoided in day-to-day activities, unlike the actual frightening thing.</p>
+
+        <p class="reveal"><strong>B. Learning theory:</strong> 🍰⚡<br>
+        This theory is based on "classical conditioning". Imagine a stressful stimulus produces an unconditioned response—fear! When this stressful stimulus is repeatedly paired with a harmless object, eventually the harmless object alone produces the fear. This is now called a conditioned response. <br><br>
+        If the person starts avoiding the harmless object just to avoid feeling fear, that fear officially becomes a phobia!</p>
+
+        <p class="reveal"><strong>C. Cognitive theory:</strong> 💭<br>
+        "Cognitive" means thinking. This theory suggests that anxiety is simply the product of faulty cognitions (wrong thinking) or anxiety-inducing self-instructions. Cognitive theorists believe that some individuals engage in negative and irrational thinking that directly produces anxiety reactions. The individual then begins to seek out avoidance behaviours to prevent those bad feelings, and as a result, phobias develop.</p>
+
+        <p class="reveal">Okay, let's now talk about the <span class="highlight">Course</span> of these phobias. How do they progress over time? ⏳<br>
+        Phobias are generally more common in women. They typically have an onset (a starting point) in the late second decade or early third decade of life (around late teens to early twenties). The onset is usually sudden, without any obvious cause. The course of the illness is usually chronic (long-lasting). However, sometimes phobias are spontaneously remitting, meaning they can just disappear on their own over time!</p>
+
+        <p class="reveal">Now that we understand phobias, let's dive into something slightly different but very related. We are going to look at <span class="highlight">Generalized Anxiety Disorder</span> (often called GAD for short). 🌪️</p>
+        
+        <p class="reveal">Remember how we just said that in *phobic* anxiety disorders, the fear is intermittent (it comes and goes) and only happens when a specific stimulus or object is present? Well, Generalized anxiety disorders are totally different. In GAD, the anxiety is **unvarying and persistent**. This means the worry is there almost all the time, even when there is nothing specific to be afraid of. It's like a car engine that just won't turn off!</p>
+        
+        <p class="reveal">This condition is actually the most common neurotic disorder out there, and it occurs more frequently in women. Just to give you an idea of how common it is, the prevalence rate (which means the percentage of people who have it) is about 2.5 to 8 percent of the population. That’s a lot of people dealing with this invisible weight.</p>
+
+        <p class="reveal">Next, we'll look at the <span class="highlight">Clinical Features</span> of Generalized Anxiety Disorder. How do doctors know someone has GAD? 🩺</p>
+        
+        <p class="reveal">GAD is manifested (shown) by signs of motor tension (muscles feeling tight), autonomic hyperactivity (your body's automatic systems running too fast), apprehension (deep worry), and vigilance (constantly being on the lookout for danger). To make a proper medical diagnosis, these signs must last for **at least 6 months**. Let's break these symptoms down into psychological, physical, and other categories:</p>
+
+        <p class="reveal"><strong>1. Psychological Symptoms (How the mind feels):</strong> 🧠<br>
+        The person experiences fearful anticipation (always expecting something bad to happen), irritability (getting annoyed easily), sensitivity to noise, restlessness (feeling like they can't sit still), poor concentration, worrying thoughts, and a general sense of apprehension.</p>
+
+        <p class="reveal"><strong>2. Physical Symptoms (How the body feels):</strong> 🤕<br>
+        Because the brain is stressed, it sends signals to the rest of the body, causing real physical reactions!<br>
+        • <em>Gastrointestinal (Stomach & Digestion):</em> They might get a dry mouth, difficulty in swallowing, epigastric discomfort (a fancy term for a tummy ache or heavy feeling in the upper stomach), and frequent or loose motions (like having to run to the bathroom often).<br>
+        • <em>Respiratory (Breathing):</em> They might feel constriction (tightness) in the chest, difficulty inhaling, or over-breathing (breathing way too fast).<br>
+        • <em>Cardiovascular (Heart):</em> They often feel palpitations (like their heart is racing or skipping a beat) and discomfort in the chest.<br>
+        • <em>Genitourinary (Bathroom & Body systems):</em> This can cause a frequency or urgent need for micturition (needing to pee right away), failure of erection, menstrual discomfort, or amenorrhea (when a woman's monthly cycle stops temporarily).<br>
+        • <em>Neuromuscular system (Muscles & Nerves):</em> They might experience a tremor (shaking hands), prickling sensations on the skin, tinnitus (a ringing sound in the ears), dizziness, headache, and aching muscles.<br>
+        • <em>Sleep disturbances:</em> Falling asleep becomes very hard, leading to insomnia, and sometimes they wake up with night terrors.</p>
+
+        <p class="reveal"><strong>3. Other symptoms:</strong> ☁️<br>
+        Sometimes, people with GAD also experience depression, obsessions (thoughts that won't go away), depersonalization (feeling like they are not real or disconnected from their own body), and derealization (feeling like the world around them is like a fake dream).</p>
+
+        <p class="reveal">Let's look at the <span class="highlight">Course</span> of Generalized Anxiety Disorder. 📈<br>
+        It is characterized by an "insidious onset" in the third decade of life (which means in a person's 20s). Insidious means it sneaks up on the person very slowly over time, rather than happening all at once. It usually runs a chronic (long-lasting) course.</p>
+
+        <p class="reveal">Okay, let's now move on to another condition called <span class="highlight">Panic Disorder</span>. 🚨</p>
+        
+        <p class="reveal">Panic disorder is characterized by anxiety which is intermittent (it comes and goes in bursts) and is completely unrelated to particular circumstances. Remember, phobias are also intermittent, but they *only* happen in particular situations (like seeing a spider). Panic disorder happens out of nowhere! The central feature here is the occurrence of **panic attacks**. A panic attack is a sudden, extreme attack of anxiety where physical symptoms take over completely, and it is usually accompanied by a terrifying fear of a serious consequence, such as feeling like they are having a heart attack.</p>
+        
+        <p class="reveal">The lifetime prevalence (the chance of getting it in your lifetime) of panic disorder is 1.5 to 2 percent, and just like GAD, it is seen 2 to 3 times more often in females.</p>
+
+        <p class="reveal">What are the <span class="highlight">Clinical Features</span> of a Panic Attack? ⚡<br>
+        When a panic attack hits, the person might experience:<br>
+        • Shortness of breath and smothering sensations (feeling like they can't get enough air).<br>
+        • Choking, chest discomfort, or pain.<br>
+        • Palpitations (heart pounding extremely fast).<br>
+        • Sweating, dizziness, unsteady feelings, or faintness.<br>
+        • Nausea (feeling sick) or abdominal discomfort.<br>
+        • Depersonalization or derealization (feeling detached from reality).<br>
+        • Numbness or tingling sensations in the fingers or toes.<br>
+        • Flushes (suddenly feeling very hot) or chills (suddenly feeling freezing).<br>
+        • Trembling or shaking.<br>
+        • A deep, intense fear of dying.<br>
+        • A terrifying fear of going crazy or doing something uncontrolled.</p>
+
+        <p class="reveal">What is the <span class="highlight">Course</span> of Panic Disorder? ⏱️<br>
+        The onset is usually in the early third decade (early 20s) and often takes a chronic course. The panic attacks occur recurrently, sometimes every few days. A single episode is usually very sudden in onset and lasts for just a few minutes, though those minutes can feel like a lifetime to the patient.</p>
+
+        <p class="reveal">At this point, it’s important to consider why these happen. Let's look into the <span class="highlight">Etiology of Anxiety Disorders</span> (This covers both GAD and panic disorder). 🧩</p>
+
+        <p class="reveal"><strong>1. Genetic theory:</strong> 🧬<br>
+        Anxiety disorder is most frequent among relatives of patients who already have this condition. About 15 to 20 percent of the first-degree relatives (like parents, children, or siblings) of patients with anxiety disorder will exhibit anxiety disorders themselves. Even more amazing, the concordance rate (the chance they both have it) in monozygotic twins (twins that look exactly identical because they share the same DNA) of patients with panic disorder is a massive 80 percent!</p>
+
+        <p class="reveal"><strong>2. Biochemical factors:</strong> 🧪<br>
+        Inside our brains, we have a special chemical called GABA that acts like a brake to calm us down. An alteration (change) in GABA levels may lead to the production of clinical anxiety.</p>
+
+        <p class="reveal"><strong>3. Psychodynamic theory:</strong> 🎭<br>
+        We talked about this earlier with phobias! According to this theory, anxiety is usually dealt with by using repression (hiding it away). When repression fails to function adequately, other secondary defense mechanisms of the ego (like displacement) normally come into action. BUT, in general anxiety, repression fails AND the secondary defense mechanisms are *not* activated. Because there is no backup defense, the pure anxiety comes crashing right to the forefront!</p>
+
+        <p class="reveal"><strong>4. Behavioural theory:</strong> 🐕<br>
+        This theory views anxiety as an unconditional, inherent (built-in) response of an organism to a painful stimulus.</p>
+
+        <p class="reveal"><strong>5. Cognitive theory:</strong> 💭<br>
+        According to this theory, anxiety is directly related to cognitive distortions (twisted ways of thinking) and negative automatic thoughts that just pop into the brain uninvited.</p>
+
+        <p class="reveal">Let's explore how doctors help. Here is the <span class="highlight">Treatment</span> for these anxiety disorders: 🛠️</p>
+
+        <p class="reveal"><strong>A. Pharmacotherapy (Medicine):</strong> 💊<br>
+        • Doctors use Benzodiazepines (like alprazolam and clonazepam) to help calm the brain.<br>
+        • They use Antidepressants, specifically for panic disorder.<br>
+        • They might use Betablockers (like propranolol) to control the severe heart palpitations that haven't responded to the standard anxiety medicines (anxiolytics).</p>
+
+        <p class="reveal"><strong>B. Behavioural therapies:</strong> 🧘<br>
+        • <em>Bio-feedback:</em> Using monitors to teach the patient how to control their own heart rate and body functions.<br>
+        • <em>Hyperventilation control:</em> Teaching the patient how to slow down their breathing during a panic attack.</p>
+
+        <p class="reveal"><strong>C. Other psychological therapies:</strong> 🌿<br>
+        Doctors teach wonderful natural techniques like Jacobson’s progressive muscle relaxation technique, yoga, pranayama (special breathing exercises), meditation, and self-hypnosis. Of course, Supportive psychotherapy (talking kindly with a professional) is always highly recommended.</p>
+
+        <p class="reveal">Next, we'll look at a very specific and fascinating condition. Let's now dive into <span class="highlight">Obsessive-Compulsive Disorder</span>, which we often call OCD for short. 🔄</p>
+
+        <p class="reveal">First, let's look at the <strong>Definition</strong>. According to a big medical rulebook called ICD9, OCD is a state where the main symptom is a feeling of "subjective compulsion". This means the person feels a massive, overwhelming urge inside themselves—an urge they MUST resist—to carry out some action, to dwell on an idea, to recall a memory, or to ruminate (think deeply and constantly) on an abstract topic. 🧠</p>
+
+        <p class="reveal">In OCD, unwanted thoughts, which include words or ideas insisting on staying in the mind, are perceived by the patient to be totally inappropriate or nonsensical (they know it doesn't make sense). The obsessional urge or idea is recognized as "alien" to their own personality, yet they know it is coming from within their own self. To deal with the intense anxiety these thoughts cause, people perform "obsessional rituals" (like washing their hands over and over to deal with a fear of contamination). Trying to dispel (chase away) these unwelcome thoughts or urges leads to a very severe inner struggle filled with intense anxiety. 😰</p>
+
+        <p class="reveal">From what we just learned, <span class="highlight">obsessions and compulsions</span> must have the following specific characteristics:<br>
+        1. They are ideas, impulses, or images which intrude into conscious awareness repeatedly.<br>
+        2. They are recognized as the individual’s own thoughts or impulses (not put there by someone else).<br>
+        3. They are unpleasant and the person recognizes them as irrational (silly or not logical).<br>
+        4. The patient tries to resist them but is unable to.<br>
+        5. Failing to resist leads to marked (huge) distress.<br>
+        6. Rituals (compulsions) are performed with a sense of subjective compulsion (a strong urge to act).<br>
+        7. They are aimed at either preventing or neutralizing the distress or fear arising out of the obsessions.</p>
+
+        <p class="reveal">This disorder may begin in childhood, but it more often begins in adolescence (teenage years) or early adulthood. It is equally common among men and women. The course of the illness is usually chronic (it lasts a long time). 🕰️</p>
+
+        <p class="reveal">How do doctors organize it? Let's look at the <span class="highlight">Classification (ICD10)</span>. There are three main types:<br>
+        1. OCD with predominantly obsessive thoughts or ruminations.<br>
+        2. OCD with predominantly compulsive acts.<br>
+        3. OCD with mixed obsessional thoughts and acts.</p>
+
+        <p class="reveal">Now that we understand what it is, let's talk about the <span class="highlight">Etiology</span> (the causes). Why does OCD happen? 🔍</p>
+
+        <p class="reveal"><strong>1. Genetic Factors:</strong> 🧬<br>
+        Twin studies have consistently found a significantly higher concordance rate (the chance they both have it) for monozygotic twins (identical twins who share identical DNA) than for dizygotic twins (fraternal twins). Furthermore, family studies of these patients have shown that a massive 35 percent of the first-degree relatives of OCD patients are also affected with the disorder.</p>
+
+        <p class="reveal"><strong>2. Biochemical Influences:</strong> 🧪<br>
+        Our brains use chemicals to send messages. A number of studies suggest that a specific neuro-transmitter (brain messenger) called serotonin (also known as 5-HT) may be abnormal in individuals with obsessive-compulsive disorder.</p>
+
+        <p class="reveal"><strong>3. Psychoanalytic Theory:</strong> 🛋️<br>
+        A famous doctor named Freud had a psychoanalytic concept. He viewed patients with OCD as having "regressed" (gone backward) to developmentally earlier stages of the infantile superego. The superego is the part of the mind that acts like a strict parent. In OCD, the harsh, exacting, and punitive (punishing) characteristics of this infantile stage reappear as part of the psychopathology.<br><br>
+        Freud also proposed that regression to the "pre-oedipal anal sadistic phase" (a very early childhood stage centered around extreme control), combined with the use of specific ego defense mechanisms like isolation, undoing, displacement, and reaction formation, may lead to OCD.</p>
+
+        <p class="reveal"><strong>4. Behaviour Theory:</strong> 🐕<br>
+        This theory explains obsessions as a "conditioned stimulus" to anxiety (something the brain has learned to be scared of). Compulsions have been described as learned behaviour that actually decreases the anxiety associated with the obsessions. Because doing the compulsion decreases the anxiety, this acts as a "positive reinforcement", meaning the brain says "Ah, that felt good, let's do it again next time!" The compulsive acts then become a stable learned behaviour. This theory is actually the most useful one for treatment purposes! 🎯</p>
+
+        <p class="reveal">Let's look at the <span class="highlight">Clinical Picture</span>. What does OCD look like in real life? 👁️</p>
+
+        <p class="reveal"><strong>• Obsessional thoughts:</strong> These are words, ideas, and beliefs that intrude forcibly into the patient’s mind. They are usually unpleasant and shocking to the patient, and they may even be obscene or blasphemous. 💭<br>
+        <strong>• Obsessional images:</strong> These are vividly imagined scenes in the mind, often of a violent or disgusting kind, involving things like abnormal sexual practices, for example. 🖼️<br>
+        <strong>• Obsessional ruminations:</strong> These involve endless internal debates in the head, where arguments for and against even the simplest everyday actions are reviewed endlessly. ⚖️<br>
+        <strong>• Obsessional doubts:</strong> These may concern actions that might not have been completed adequately. The obsession often implies some danger, such as forgetting to turn off the stove or not locking a door. It may be followed by a compulsive act, like the person making multiple trips back into the house just to check if the stove is actually turned off! Sometimes, these may take the form of doubting the very fundamentals of beliefs, such as doubting the existence of God and so on. 🚪🔥<br>
+        <strong>• Obsessional impulses:</strong> These are sudden urges to perform acts, usually of a violent or embarrassing kind, such as injuring a child or shouting out loud in a church. 😱<br>
+        <strong>• Obsessional rituals:</strong> These may include mental activities (like counting repeatedly in a special way or repeating a certain form of words) and repeated but senseless physical behaviours, such as washing hands 20 or more times a day! Sometimes such compulsive acts are preceded by obsessional thoughts; for example, repeated hand washing is preceded by thoughts of contamination. These patients usually believe that contamination is spread from object to object or person to person even by slight contact, and they may literally rub the skin right off their hands by excessive washing. 🧼👐<br>
+        <strong>• Obsessive slowness:</strong> When a person has severe obsessive ideas or very extensive compulsive rituals, it leads to obsessional slowness in the relative absence of manifested anxiety. This leads to marked (huge) slowness in simply doing normal daily activities. 🐢</p>
+
+        <p class="reveal">What is the <span class="highlight">Course and Prognosis</span> (the future outlook) for OCD? 📈<br>
+        The course is usually long and fluctuating (it goes up and down). The good news is that about two-thirds of patients improve by the end of a year! A good prognosis is indicated if the person has good social and occupational adjustment, if there was a specific precipitating (triggering) event, and if the symptoms are episodic in nature.<br><br>
+        However, the prognosis appears to be worse when the onset is early in childhood, if the person has an obsessional personality, if the symptoms are very severe, if the compulsions are bizarre, or if there is a coexisting major depressive disorder.</p>
+
+        <p class="reveal">At this point, you might be asking: How do we fix it? Let's dive into the <span class="highlight">Treatment</span>! 🛠️</p>
+
+        <p class="reveal"><strong>A. Pharmacotherapy (Medicine):</strong> 💊<br>
+        Doctors can prescribe Antidepressants (for example: fluvoxamine, sertraline, etc.) and Anxiolytics (for example: benzodiazepines) to help calm the brain.</p>
+
+        <p class="reveal"><strong>B. Behaviour Therapy (Retraining the mind):</strong> 🧗‍♂️<br>
+        Therapists use amazing techniques here:<br>
+        • <em>Exposure and response prevention:</em> This is an "in vivo" (real-life) exposure procedure combined with response prevention techniques. For example, compulsive handwashers are gently encouraged to touch contaminated objects, and then they must refrain (stop themselves) from washing! This helps to break the negative reinforcement chain (where hand washing reduces the anxiety).<br>
+        • <em>Thought stoppage:</em> This is a brilliant technique to help an individual learn to stop thinking unwanted thoughts. First, you sit comfortably and bring to mind the unwanted thought. As soon as the thought forms, you give the mental command "Stop!" followed by deliberate relaxation and thinking of something pleasant. You repeat this to bring the thought under control.<br>
+        • <em>Desensitization and Aversive conditioning:</em> Other ways to slowly retrain the brain's fear response.</p>
+
+        <p class="reveal"><strong>C. Other Therapies:</strong> 🛋️<br>
+        Supportive psychotherapy is very helpful. And finally, ECT (Electroconvulsive Therapy) can be used for patients who are refractory (stubborn or resistant) to other forms of treatment.</p>
+
+        <!-- NEW CONTENT STARTS HERE -->
+
+        <p class="reveal">Now that we've mastered OCD, let's move on and explore how our minds react when something truly scary or stressful happens. This brings us to a category called <span class="highlight">Reaction to stress and adjustment disorder</span>. ⛈️</p>
+        
+        <p class="reveal">This specific category includes three main things: Acute stress reaction, Post-traumatic stress disorder (PTSD), and Adjustment disorders.</p>
+
+        <p class="reveal"><strong>1. Acute Stress Reaction:</strong> ⚡<br>
+        Imagine seeing something very frightening and feeling completely overwhelmed right away. This reaction is characterized by symptoms like severe anxiety, despair, anger, or even over-activity. These symptoms are clearly and directly related to the stressor (the bad event). The good news is, if removal from the stressful environment is possible, the symptoms resolve rapidly (they go away very fast).</p>
+
+        <p class="reveal"><strong>2. Post-traumatic Stress Disorder (PTSD):</strong> 🌪️<br>
+        PTSD is characterized by "hyperarousal" (feeling like you are always on high alert), re-experiencing images of the stressful events, and avoiding any reminders of what happened. <br><br>
+        Post-traumatic stress disorder is a reaction to extreme stressors—things like horrible floods, earthquakes, war, rape, or serious physical assault. The main symptoms are persistent anxiety, irritability, insomnia (can't sleep), intense intrusive imagery (which we call "flashbacks"), recurring distressing dreams, an inability to feel normal emotions, and diminished (reduced) interest in activities. <br><br>
+        These symptoms may develop after a period of "latency" (a quiet waiting period), usually within 6 months after the stress, or they may even be delayed longer. The general approach for treatment is to provide strong emotional support and to carefully encourage the recall of the traumatic events in a safe space. Benzodiazepine drugs may also be needed to help reduce the intense anxiety.</p>
+
+        <p class="reveal"><strong>3. Adjustment Disorders:</strong> 🎒<br>
+        This is characterized by a predominant disturbance of emotions and conduct (how a person behaves). This disorder usually occurs within one month of a significant life change, like moving to a new country or losing a job.</p>
+
+        <p class="reveal">So, what is the <span class="highlight">Treatment of Stress and Adjustment Disorders</span>? 🛡️<br>
+        • <strong>Drug treatment:</strong> Antidepressants and Benzodiazepines.<br>
+        • <strong>Psychological therapies:</strong> Supportive psychotherapy, Crisis intervention (immediate help when things go wrong), and Stress management training.</p>
+
+        <p class="reveal">Next, we'll look at an incredibly interesting concept where the mind actually affects the physical body. Let's dive into <span class="highlight">Dissociative (Conversion) disorder</span>. 🎭</p>
+
+        <p class="reveal"><strong>Conversion disorder</strong> is characterized by the presence of one or more symptoms that *suggest* the presence of a neurological disorder (like paralysis or blindness), but these symptoms CANNOT be explained by any known neurological or medical disorder! Instead, psychological factors like extreme stress and internal conflicts are associated with the onset or exacerbation (worsening) of the symptoms. The patients are completely unaware of the psychological basis, and thus they are genuinely not able to control their physical symptoms.</p>
+
+        <p class="reveal">Some amazing features of this disorder include:<br>
+        • The symptoms are actually produced because they *reduce* the anxiety of the patient by keeping the psychologic conflict out of their conscious awareness. This helpful distraction process is called <strong>primary gain</strong>. 🧠<br>
+        • These symptoms of conversion are often naturally advantageous to the patient in the real world. For example, a woman who suddenly develops a psychogenic paralysis of her arm may escape from the heavy burden of taking care of an elderly relative. Such an advantage is called <strong>secondary gain</strong>. 🎁<br>
+        • The patient does NOT produce the symptoms intentionally. They aren't faking it!<br>
+        • The patient often shows surprisingly less distress or shows a strange lack of concern about their dramatic physical symptoms. This calm attitude is called <strong>belle indifference</strong>. 😌<br>
+        • Physical examination and medical investigations simply do not reveal any medical or neurological abnormalities.</p>
+
+        <p class="reveal"><em>A quick history note:</em> Conversion disorders were formally called "hysteria". The term is now changed because the word "hysteria" is used in everyday speech when referring to any extravagant or wild behaviour, and it is confusing to use the same common word for the very specific different phenomena that come under this medical syndrome.</p>
+
+        <p class="reveal">Now, let's explore the different types of Dissociative states:</p>
+
+        <p class="reveal"><strong>• Dissociative Amnesia:</strong> 🌫️<br>
+        Most often, this follows a traumatic or stressful life situation. There is a sudden inability to recall important personal information, particularly concerning the stressful life event. The extent of the disturbance is way too great to be explained by ordinary forgetfulness! The amnesia may be localized (forgetting a specific event), generalized (forgetting everything), selective, or continuing in nature.</p>
+
+        <p class="reveal"><strong>• Dissociative Fugue:</strong> 🚶‍♂️❓<br>
+        A psychogenic fugue is a sudden, unexpected travel away from home or the workplace, combined with the assumption of a whole new identity and an inability to recall the past. The onset is sudden, often in the presence of severe stress. Following recovery, there is zero recollection of the events that took place during the fugue! The course is typically a few hours to days, and sometimes even months.</p>
+
+        <p class="reveal"><strong>• Dissociative Stupor:</strong> 🗿<br>
+        In this, patients are totally motionless and mute (silent). They do not respond to stimulation, but they are actually awake and aware of their surroundings. It is a rare condition.</p>
+
+        <p class="reveal"><strong>• Ganser’s Syndrome:</strong> 🧩<br>
+        This is a rare condition with four specific features: giving "approximate answers" to questions designed to test intellectual functions, having psychogenic physical symptoms, experiencing hallucinations, and having an apparent clouding of consciousness. <br>
+        The term "approximate answers" denotes answers (to simple questions) that are plainly wrong, but are clearly related to the correct answers in a way that suggests the correct answer is secretly known. For example, when asked to add three and three, a patient might answer "seven", and when asked four and five, might answer "ten". Each answer is exactly one greater than the correct answer! Hallucinations here are usually visual and may be very elaborate.</p>
+
+        <p class="reveal"><strong>• Multiple Personality Disorder (Dissociative Identity Disorder):</strong> 👥<br>
+        In this famous disorder, the person is dominated by two or more entirely different personalities, of which only one is manifest (visible) at a time. Usually, one personality is completely not aware of the existence of the other personalities! Each personality has a full range of higher mental functions and performs complex behaviour patterns. Transition from one personality to another is sudden, and the new behaviour usually contrasts strikingly with the patient’s normal state.</p>
+
+        <p class="reveal"><strong>• Trance and Possession Disorders:</strong> 🕉️<br>
+        This disorder is very common in India. It is characterized by a temporary loss of both the sense of personal identity and full awareness of the person’s surroundings. When the condition is induced by religious rituals, the person may feel completely taken over by a deity or spirit. The focus of attention is narrowed to a few aspects of the immediate environment, and there is often a limited but repeated set of movements, postures, and utterances.</p>
+
+        <p class="reveal"><strong>• Dissociative Motor Disorders:</strong> ♿<br>
+        It is characterized by motor (movement) disturbances like paralysis or abnormal movements. The paralysis may be a monoplegia (one limb), paraplegia (both legs), or quadriplegia (all four limbs). The abnormal movement may be tremors, choreiform (dance-like) movements, or gait (walking) disturbances which actually increase when attention is directed towards them. A medical examination reveals perfectly normal muscle tone and reflexes.</p>
+
+        <p class="reveal"><strong>• Dissociative Convulsions (hysterical fits or pseudo-seizures):</strong> ⚡<br>
+        It is characterized by convulsive movements and partial loss of consciousness. It is extremely important for a doctor to make a "differential diagnosis" to separate this from a true epileptic seizure. Some major differences are illustrated below:</p>
+
+        <div class="table-responsive reveal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clinical Points</th>
+                        <th>Epileptic Seizures (True seizures)</th>
+                        <th>Dissociative Convulsions (Psychogenic)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aura (warning)</strong></td>
+                        <td>Usual</td>
+                        <td>Unusual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Attack pattern</strong></td>
+                        <td>Stereotyped known clinical pattern</td>
+                        <td>Purposive body movements; absence of any established clinical pattern</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tongue bite</strong></td>
+                        <td>Present</td>
+                        <td>Absent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Incontinence of Urine and feces</strong></td>
+                        <td>Can occur</td>
+                        <td>Very rare</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Injury</strong></td>
+                        <td>Can occur</td>
+                        <td>Very rare</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Duration</strong></td>
+                        <td>Usually about 30-70 sec</td>
+                        <td>20-800 sec (prolonged)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Amnesia</strong></td>
+                        <td>Complete</td>
+                        <td>Partial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time of day</strong></td>
+                        <td>Anytime; can occur during sleep also</td>
+                        <td>Never occurs during sleep</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Place of occurrence</strong></td>
+                        <td>Anywhere</td>
+                        <td>Usually indoors or in safe places</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Post-ictal confusion</strong></td>
+                        <td>Present</td>
+                        <td>Absent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neurological signs</strong></td>
+                        <td>Present</td>
+                        <td>Absent</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="reveal"><strong>• Dissociative Sensory Loss and Anesthesia:</strong> 🧤<br>
+        It is characterized by sensory disturbances like hemianesthesia (loss of feeling on one side of the body), blindness, deafness, and "glove and stocking anesthesia" (which means the absence of sensations exactly at the wrists and ankles, like wearing gloves and socks). The physical disturbance is usually based strictly on the patient’s own non-medical knowledge of what that particular illness should look like. A detailed medical examination does not reveal any actual nerve abnormalities.</p>
+
+        <p class="reveal">At this point, let's look at the <span class="highlight">Etiology of Conversion Disorders</span>. Why do they happen? 🤔</p>
+        
+        <p class="reveal"><strong>1. Psychodynamic Theory:</strong> 🎭<br>
+        In conversion disorder, the ego defense mechanisms involved are "repression" and "conversion". Conversion symptoms allow a forbidden wish or urge to be partly expressed, but sufficiently disguised so that the individual does not have to face the unacceptable wish directly. The symptoms are symbolically related to the secret conflict!</p>
+
+        <p class="reveal"><strong>2. Behaviour Theory:</strong> 🐕<br>
+        According to this theory, the symptoms are learnt from the surrounding environment. These symptoms bring about psychological relief simply by the avoidance of stress. Also, conversion disorder is more common in people with "histrionic" (overly dramatic) personality traits.</p>
+
+        <p class="reveal">Let's look at the <span class="highlight">Treatment</span> options: 🛠️<br>
+        • Free association<br>
+        • Hypnosis<br>
+        • Abreaction therapy<br>
+        • Supportive psychotherapy<br>
+        • Behaviour therapy (aversion therapy, operant conditioning, etc.)<br>
+        • Drug therapy: Drugs actually have a very limited role here. A few patients have anxiety and may need short-term treatment with benzodiazepines.</p>
+
+        <p class="reveal">If you were a nurse, here is the amazing <span class="highlight">Nursing Intervention</span> you would provide to help the patient heal: 👩‍⚕️</p>
+        <ul class="nursing-list reveal">
+            <li>Monitor the physician’s ongoing assessments, laboratory reports, and other data to officially rule out any real organic (medical) pathology.</li>
+            <li>Identify the primary and secondary gains the patient is experiencing.</li>
+            <li>Do not focus on the disability; gently encourage the patient to perform self-care activities as independently as possible. Intervene only when the patient absolutely requires assistance.</li>
+            <li>Do not allow the patient to use the disability as a manipulative tool to avoid participation in therapeutic activities.</li>
+            <li>Withdraw your attention if the patient continues to focus heavily on their physical limitations.</li>
+            <li>Encourage the patient to comfortably verbalize (talk about) their fears and anxieties.</li>
+            <li>Give positive reinforcement for the identification or demonstration of alternative adaptive coping strategies.</li>
+            <li>Identify specific internal conflicts that remain unresolved and assist the patient to identify possible solutions.</li>
+            <li>Assist the patient to set realistic goals for their future.</li>
+            <li>Help the patient to identify areas of their life situation that are simply not within their ability to control. Encourage the verbalization of feelings related to this inability.</li>
+        </ul>
+
+        <p class="reveal">Finally, let's explore one more connected category called <span class="highlight">Somatoform disorders</span>. 🏥</p>
+
+        <p class="reveal">These disorders are characterized by a repeated presentation with physical symptoms which do not have ANY physical basis, and a persistent request for medical investigations and treatment despite repeated clear assurances by the treating doctors that nothing is physically wrong.</p>
+
+        <p class="reveal">These disorders are divided into the following four categories:</p>
+
+        <p class="reveal"><strong>1. Somatization Disorder:</strong> 🤒<br>
+        Somatization disorder is characterized by chronic, multiple somatic (body) symptoms in the complete absence of any physical disorder. The symptoms are vague, presented in a very dramatic manner, and involve multiple different organ systems all at once.</p>
+
+        <p class="reveal"><strong>2. Hypochondriasis:</strong> 🩺<br>
+        Hypochondriasis is defined as a persistent pre-occupation with a deep fear or strong belief of having a serious disease, despite repeated medical reassurance to the contrary.</p>
+
+        <p class="reveal"><strong>3. Somatoform Autonomic Dysfunction:</strong> 🫀<br>
+        In this disorder, the symptoms are predominantly under autonomic (automatic) control, feeling exactly as if they were due to a real physical disorder. Some of them include palpitations, severe hiccoughs, hyperventilation (fast breathing), irritable bowel, and dysuria (pain when using the bathroom).</p>
+
+        <p class="reveal"><strong>4. Persistent Somatoform Pain Disorder:</strong> 💥<br>
+        The main feature in this disorder is severe, persistent pain without any physical basis. It may be of sufficient severity so as to cause major social or occupational impairment (stopping them from working or seeing friends). Preoccupation with the pain is extremely common.</p>
+
+        <p class="reveal">The <span class="highlight">Treatment</span> for Somatoform Disorders includes: 💊<br>
+        • <strong>Drug therapy:</strong> Antidepressants and Benzodiazepines.<br>
+        • <strong>Psychological treatment:</strong> Supportive psychotherapy and Relaxation therapy.</p>
+
+        <!-- NEW CONTENT ENDS HERE -->
+
+        <p class="reveal">And that brings us to the end of our journey exploring these incredible topics today! ✨</p>
+
+        <p class="reveal vip-notice">
+            Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000 ). <br>
+            For more details click below <br><br>
+            👇<br>
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn">Click Here</a>
+        </p>
+
+    </div>
+
+    <script>
+        // Update Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for smooth popping animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+        
+        // Trigger reveal for elements already in viewport on load
+        setTimeout(() => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if(rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
